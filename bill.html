@@ -1,16 +1,142 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Your Bill</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Bill | Tasty Bites</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h2>Your Total Bill</h2>
-<h3>Amount to Pay: ₹<span id="bill"></span></h3>
-<a href="index.html">Back to Menu</a>
-<script>
-document.getElementById("bill").innerText =
-localStorage.getItem("billTotal") || 0;
-</script>
+
+    <div class="bill-container">
+
+        <h2>🍽️ Tasty Bites Restaurant</h2>
+
+        <p style="text-align:center;">
+            Thank you for dining with us!
+        </p>
+
+        <hr>
+
+        <h3>Customer Invoice</h3>
+
+        <p>Bill Date: <span id="billDate"></span></p>
+
+        <table class="bill-table">
+            <thead>
+                <tr>
+                    <th>Food Item</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody id="billItems"></tbody>
+        </table>
+
+        <div class="bill-total">
+
+            <p>Subtotal: ₹<span id="billSubtotal">0.00</span></p>
+
+            <p>GST (0%): ₹<span id="billGST">0.00</span></p>
+
+            <h2>
+                Grand Total: ₹<span id="billGrandTotal">0.00</span>
+            </h2>
+
+        </div>
+
+        <p style="text-align:center; margin-top:25px;">
+            We hope to serve you again!
+        </p>
+
+        <div class="bill-actions">
+
+            <button onclick="window.print()">
+                Print Bill
+            </button>
+
+            <a href="index.html" class="bill-btn">
+                Back to Menu
+            </a>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        function displayBill() {
+
+            const cart = JSON.parse(
+                localStorage.getItem("restaurantCart")
+            ) || [];
+
+            const billItems = document.getElementById("billItems");
+
+            billItems.innerHTML = "";
+
+            const date = new Date();
+
+            document.getElementById("billDate").textContent =
+                date.toLocaleString();
+
+            if (cart.length === 0) {
+                billItems.innerHTML =
+                    '<tr><td colspan="4">No items in your bill.</td></tr>';
+            }
+
+            cart.forEach(item => {
+
+                const row = document.createElement("tr");
+
+                const nameCell = document.createElement("td");
+                nameCell.textContent = item.name;
+
+                const priceCell = document.createElement("td");
+                priceCell.textContent = "₹" + item.price;
+
+                const quantityCell = document.createElement("td");
+                quantityCell.textContent = item.quantity;
+
+                const amountCell = document.createElement("td");
+                amountCell.textContent =
+                    "₹" + (item.price * item.quantity).toFixed(2);
+
+                row.append(
+                    nameCell,
+                    priceCell,
+                    quantityCell,
+                    amountCell
+                );
+
+                billItems.appendChild(row);
+
+            });
+
+            const subtotal = cart.reduce(
+                (sum, item) => sum + item.price * item.quantity,
+                0
+            );
+
+            const gst = 0;
+            const grandTotal = subtotal + gst;
+
+            document.getElementById("billSubtotal").textContent =
+                subtotal.toFixed(2);
+
+            document.getElementById("billGST").textContent =
+                gst.toFixed(2);
+
+            document.getElementById("billGrandTotal").textContent =
+                grandTotal.toFixed(2);
+        }
+
+        displayBill();
+    </script>
+
 </body>
 </html>

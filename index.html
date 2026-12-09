@@ -1,31 +1,132 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Restaurant Menu</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Bites | Restaurant Menu</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h2>Welcome to Tasty Food Restaurant</h2>
-<h3>Veg Menu</h3>
-<div class="item">
-Paneer Butter Masala - ₹200
-<button onclick="addToCart(200)">Order</button>
-</div>
-<div class="item">
-Veg Biryani - ₹180
-<button onclick="addToCart(180)">Order</button>
-</div>
-<h3>Non‑Veg Menu</h3>
-<div class="item">
-Chicken Curry - ₹250
-<button onclick="addToCart(250)">Order</button>
-</div>
-<div class="item">
-Mutton Biryani - ₹300
-<button onclick="addToCart(300)">Order</button>
-</div>
-<h3>Total: ₹<span id="total">0</span></h3>
-<a href="bill.html">Go to Bill Page</a>
-<script src="script.js"></script>
+
+    <header class="header">
+        <div class="container">
+            <h1>🍽️ Tasty Bites</h1>
+            <p>Fresh Food • Great Taste • Happy Moments</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>Welcome to Tasty Bites Restaurant</h2>
+            <p>Explore our delicious menu and place your order.</p>
+        </section>
+
+        <section class="menu-section">
+            <h2>🥬 Vegetarian Menu</h2>
+
+            <div class="menu-grid">
+
+                <div class="item" data-id="1">
+                    <h3>Paneer Butter Masala</h3>
+                    <p>Creamy paneer curry with Indian spices.</p>
+                    <h4>₹200</h4>
+                    <button class="add-btn" data-id="1">Add to Cart</button>
+                </div>
+
+                <div class="item" data-id="2">
+                    <h3>Veg Biryani</h3>
+                    <p>Fragrant rice cooked with vegetables.</p>
+                    <h4>₹180</h4>
+                    <button class="add-btn" data-id="2">Add to Cart</button>
+                </div>
+
+                <div class="item" data-id="3">
+                    <h3>Masala Dosa</h3>
+                    <p>Crispy dosa served with chutney.</p>
+                    <h4>₹120</h4>
+                    <button class="add-btn" data-id="3">Add to Cart</button>
+                </div>
+
+                <div class="item" data-id="4">
+                    <h3>Veg Fried Rice</h3>
+                    <p>Rice tossed with fresh vegetables.</p>
+                    <h4>₹160</h4>
+                    <button class="add-btn" data-id="4">Add to Cart</button>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2>🍗 Non-Vegetarian Menu</h2>
+
+            <div class="menu-grid">
+
+                <div class="item" data-id="5">
+                    <h3>Chicken Curry</h3>
+                    <p>Delicious chicken curry with spices.</p>
+                    <h4>₹250</h4>
+                    <button class="add-btn" data-id="5">Add to Cart</button>
+                </div>
+
+                <div class="item" data-id="6">
+                    <h3>Mutton Biryani</h3>
+                    <p>Traditional biryani with tender mutton.</p>
+                    <h4>₹300</h4>
+                    <button class="add-btn" data-id="6">Add to Cart</button>
+                </div>
+
+                <div class="item" data-id="7">
+                    <h3>Chicken Burger</h3>
+                    <p>Juicy chicken burger with fresh toppings.</p>
+                    <h4>₹180</h4>
+                    <button class="add-btn" data-id="7">Add to Cart</button>
+                </div>
+
+                <div class="item" data-id="8">
+                    <h3>Chicken Fried Rice</h3>
+                    <p>Flavourful rice with chicken pieces.</p>
+                    <h4>₹220</h4>
+                    <button class="add-btn" data-id="8">Add to Cart</button>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="cart-section" id="cart">
+            <h2>🛒 Your Shopping Cart</h2>
+
+            <p class="cart-message" id="emptyCart">
+                Your cart is empty. Add some delicious food!
+            </p>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-summary">
+                <p>Items: <span id="cartCount">0</span></p>
+                <h3>Subtotal: ₹<span id="subtotal">0.00</span></h3>
+                <p>GST (0%): ₹<span id="gst">0.00</span></p>
+                <h2>Total: ₹<span id="grandTotal">0.00</span></h2>
+
+                <button id="clearCart" class="clear-btn">
+                    Clear Cart
+                </button>
+
+                <a href="bill.html" class="bill-btn" id="billLink">
+                    Proceed to Bill
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Tasty Bites Restaurant | Demo Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
